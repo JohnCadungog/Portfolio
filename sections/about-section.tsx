@@ -1,4 +1,5 @@
 import { BrainCircuit, Layers3, PenTool } from "lucide-react";
+import Image from "next/image";
 
 import type { SiteContent } from "@/types/site";
 import { Reveal } from "@/components/motion/reveal";
@@ -51,8 +52,16 @@ export function AboutSection({ about }: AboutSectionProps) {
                     Technical execution with visual empathy.
                   </h3>
                 </div>
-                <div className="flex size-[4.5rem] items-center justify-center rounded-[28px] border border-white/10 bg-black/25 text-xl font-semibold tracking-[0.32em] text-white">
-                  JC
+                <div className="flex items-center justify-center">
+                  <div className="relative h-[4.5rem] w-[4.5rem] overflow-hidden rounded-[12px] border border-white/8 bg-gradient-to-br from-black/60 to-black/30">
+                    <Image
+                      alt="John Cadungog"
+                      src="/images/profile/john-cadungog.png"
+                      fill
+                      sizes="72px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </div>
 

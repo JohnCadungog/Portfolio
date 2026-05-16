@@ -142,12 +142,13 @@ export function FloatingAssistant({ content }: FloatingAssistantProps) {
       <motion.button
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
-        className="pointer-events-auto flex size-12 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] shadow-[0_10px_28px_rgba(2,4,12,0.24)] transition-colors hover:border-[var(--color-accent)]"
+        className="pointer-events-auto inline-flex items-center gap-2 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] px-4 py-3 text-sm font-medium text-[var(--color-text-primary)] shadow-[0_10px_28px_rgba(2,4,12,0.24)] transition-colors hover:border-[var(--color-accent)]"
         type="button"
         whileTap={{ scale: 0.96 }}
         onClick={() => setIsOpen((current) => !current)}
       >
         <MessageCircle className="size-5" />
+        Chat with John
       </motion.button>
     </div>
   );

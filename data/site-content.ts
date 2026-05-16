@@ -150,22 +150,41 @@ export const siteContent = {
     description:
       "From backend systems and APIs to freelance design work, John has built a profile that bridges technical delivery with a sharp eye for user experience.",
     summary:
-      "Innovative Software Developer with hands-on experience in backend development, APIs, web applications, and modern frontend technologies. Experienced in Java, Spring Boot, Python, C#, React, and Vue with a growing interest in AI-assisted development and user-focused product design.",
+      "Associate Software Engineer specializing in Java and Spring Boot, with hands-on experience designing and developing RESTful APIs, scalable backend systems, and delivering enterprise applications in Agile environments using Azure DevOps. Experienced in implementing business logic, integrating React-based frontends, and delivering end-to-end features in sprint cycles. Strong understanding of clean architecture, version control workflows, and enterprise development standards, with a focus on writing maintainable, high-performance code.",
     items: [
       {
         company: "Accenture",
-        role: "Associate Software Engineer",
-        period: "Recent professional experience",
+        role: "Associate Software Engineer | Spring & Java Developer",
+        period: "May 2025 - Present",
         summary:
-          "Worked in a structured engineering environment focused on Java and Spring-based backend development, API implementation, enterprise application workflows, and Agile team collaboration.",
+          "Completed enterprise training in Java, Spring Boot, React, and JavaScript while building backend services and APIs for internal applications in an Agile Scrum environment.",
         highlights: [
-          "Built and supported backend features using Java and Spring-oriented patterns.",
-          "Contributed to API development and system integration work inside enterprise software environments.",
-          "Collaborated within Agile delivery cycles with attention to maintainability, process, and quality.",
+          "Designed and developed RESTful APIs using Spring Boot for enterprise internal applications.",
+          "Implemented business logic, validation, and exception handling for reliable backend services.",
+          "Collaborated with frontend developers to integrate APIs with React-based interfaces.",
+          "Worked in Agile Scrum using Azure DevOps for user stories, sprint tasks, and bug tracking.",
+          "Participated in code reviews and technical discussions to maintain coding standards.",
+          "Authored and maintained API documentation for cross-team integration and scalability.",
         ],
-        stack: ["Java", "Spring Boot", "REST APIs", "SQL", "Agile"],
+        stack: ["Java", "Spring Boot", "REST APIs", "React", "Azure DevOps", "Agile Scrum"],
         logoSrc: "/images/brands/accenture-logo.webp",
         companyHref: "https://www.accenture.com/",
+      },
+      {
+        company: "Pixel8 Web Consultancy Inc",
+        role: "Full Stack Developer Intern",
+        period: "July 2024 - August 2024",
+        summary:
+          "Developed and maintained backend architecture for the CQFS project with reliable server-side performance and secure API integration.",
+        highlights: [
+          "Developed and maintained backend architecture of CQFS with seamless frontend integration.",
+          "Collaborated with cross-functional teams to improve UX through backend/frontend coordination.",
+          "Reviewed and audited peer code for best practices and company standards.",
+          "Promoted to QA role to test code, identify bugs, and improve performance and reliability.",
+          "Contributed to secure API development and security hardening measures.",
+          "Utilized Git workflows for clean team integration and version control.",
+        ],
+        stack: ["Java", "Backend Architecture", "REST APIs", "QA", "Git", "Security"],
       },
       {
         company: "Freelance Graphic Designer",
@@ -434,9 +453,6 @@ export const siteContent = {
           "Python",
           "C#",
           "JavaScript",
-          "React",
-          "Vue.js",
-          "Git",
         ],
       },
       {

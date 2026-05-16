@@ -42,9 +42,9 @@ const timeline = [
 ];
 
 const stackGroups = [
-  { title: "Frontend", items: ["React", "Vue.js", "HTML", "CSS", "JavaScript"] },
-  { title: "Backend", items: ["Java", "Spring Boot", "REST APIs", "SQL", "MySQL", "Python", "C#"] },
-  { title: "Tools", items: ["Git", "Figma", "Canva", "Photoshop", "n8n", "ChatGPT"] },
+  { title: "Frontend", items: ["JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Tailwind CSS"] },
+  { title: "Backend", items: ["Node.js", "Python", "Java", "Spring Boot", "PostgreSQL", "MongoDB"] },
+  { title: "DevOps & Cloud", items: ["AWS", "Docker", "Kubernetes", "GitHub Actions"] },
 ];
 
 export function HomeExperienceSection({ content }: HomeExperienceSectionProps) {
@@ -52,62 +52,131 @@ export function HomeExperienceSection({ content }: HomeExperienceSectionProps) {
 
   return (
     <SectionShell id="experience">
-      <div className="grid gap-10 xl:grid-cols-[1.05fr_0.95fr]">
-        <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">About</p>
-          <h2 className="mt-3 font-[var(--font-display)] text-[clamp(2.1rem,4vw,3.2rem)] font-semibold tracking-[-0.05em] text-[var(--color-text-primary)]">
-            Software Engineer and UI/UX Designer with full-stack and product-focused experience.
-          </h2>
-          <div className="mt-5 space-y-4 text-base leading-8 text-[var(--color-text-secondary)]">
-            <p>
-              I work across backend systems, APIs, and frontend interfaces, with hands-on experience in Java,
-              Spring Boot, React, Vue, and SQL-driven applications. My recent role at Accenture strengthened my
-              engineering discipline in structured, enterprise-level delivery.
-            </p>
-            <p>
-              Alongside engineering, I build UI/UX and visual design outputs that are clear, usable, and build-ready.
-              I combine implementation quality with design awareness so projects are both technically dependable and
-              visually strong.
-            </p>
-          </div>
-        </div>
+      <div className="grid gap-8 xl:grid-cols-[1.15fr_0.85fr]">
+        <div className="space-y-8">
+          <Card className="rounded-[30px] border border-white/10 bg-[rgba(10,12,18,0.95)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.2)]" tone="strong">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">About</p>
+                <h2 className="mt-4 font-[var(--font-display)] text-[clamp(2rem,3.25vw,3.4rem)] font-semibold tracking-[-0.04em] text-white">
+                  {content.about.title}
+                </h2>
+                <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--color-text-secondary)]">
+                  {content.about.description}
+                </p>
+              </div>
+              <div className="relative h-[5.5rem] w-[5.5rem] overflow-hidden rounded-[26px] border border-white/10 bg-slate-950/80">
+                <Image
+                  alt={content.profile.name}
+                  src={content.profile.heroImageSrc}
+                  fill
+                  sizes="88px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
 
-        <Card className="rounded-[30px] p-6" tone="strong">
-          <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Tech Stack</p>
-          <div className="mt-5 space-y-6">
-            {stackGroups.map((group) => (
-              <div key={group.title}>
-                <p className="text-sm font-medium text-[var(--color-text-primary)]">{group.title}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <Badge key={item} variant="accent">
-                      {item}
-                    </Badge>
-                  ))}
+            <div className="mt-8 space-y-4 text-sm leading-7 text-[var(--color-text-secondary)]">
+              {content.about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </Card>
+
+          <Card className="rounded-[30px] border border-white/10 bg-[rgba(10,12,18,0.92)] p-8" tone="strong">
+            <div className="flex flex-col gap-6">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Tech Stack</p>
+                  <h3 className="mt-3 text-2xl font-semibold text-white">Relevant tools and languages</h3>
+                </div>
+                <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.24em] text-[var(--color-text-muted)]">
+                  View All
                 </div>
               </div>
-            ))}
-          </div>
-        </Card>
-      </div>
 
-      <div className="mt-14">
-        <h3 className="font-[var(--font-display)] text-3xl font-semibold tracking-[-0.04em] text-[var(--color-text-primary)]">
-          Experience
-        </h3>
-        <div className="mt-6 space-y-6">
-          {timeline.map((item) => (
-            <article
-              className="border-l border-[var(--color-border-strong)] pl-5"
-              id={item.subtitle.includes("Cebu Institute") ? "school" : undefined}
-              key={item.title}
-            >
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">{item.period}</p>
-              <h4 className="mt-2 text-xl font-semibold text-[var(--color-text-primary)]">{item.title}</h4>
-              <p className="mt-1 text-sm uppercase tracking-[0.15em] text-[var(--color-text-muted)]">{item.subtitle}</p>
-              <p className="mt-3 text-sm leading-7 text-[var(--color-text-secondary)]">{item.description}</p>
-            </article>
-          ))}
+              <div className="grid gap-4 sm:grid-cols-3">
+                {stackGroups.map((group) => (
+                  <div key={group.title}>
+                    <p className="text-sm font-semibold text-white">{group.title}</p>
+                    <div className="mt-3 space-y-2">
+                      {group.items.map((item) => (
+                        <Badge key={item} variant="accent">
+                          {item}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        <div className="space-y-8">
+          <Card className="rounded-[30px] border border-white/10 bg-[rgba(10,12,18,0.95)] p-8 shadow-[0_40px_120px_rgba(0,0,0,0.16)]" tone="strong">
+            <div className="space-y-6 rounded-[26px] border border-white/10 bg-[rgba(255,255,255,0.05)] p-6">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Access Card</p>
+                  <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white">DEVS ONE HUNDRED</h3>
+                </div>
+                <div className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs uppercase tracking-[0.24em] text-[var(--color-text-muted)]">
+                  BRYL
+                </div>
+              </div>
+
+              <div className="grid gap-3 text-sm text-[var(--color-text-secondary)]">
+                <div className="flex items-center justify-between text-white/70">
+                  <span>Founding member</span>
+                  <span className="font-medium text-white">BRYL</span>
+                </div>
+                <div className="flex items-center justify-between text-white/70">
+                  <span>Developer</span>
+                  <span className="font-medium text-white">John Cadungog</span>
+                </div>
+                <div className="h-px bg-white/10" />
+                <p className="text-xs uppercase tracking-[0.24em] text-[var(--color-text-muted)]">Award</p>
+                <p className="text-sm leading-6 text-[var(--color-text-secondary)]">
+                  Winner of the annual developer challenge for impactful public sector innovation.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 overflow-hidden rounded-[24px] bg-gradient-to-r from-violet-500 to-fuchsia-500 px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.24em] text-white shadow-[0_20px_60px_rgba(145,92,255,0.24)]">
+              I&apos;m part of PH100
+            </div>
+          </Card>
+
+          <Card className="rounded-[30px] border border-white/10 bg-[rgba(10,12,18,0.95)] p-8" tone="strong">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">Experience</p>
+                <h3 className="mt-3 text-2xl font-semibold text-white">Career highlights</h3>
+              </div>
+              <Button asChild size="sm" variant="secondary">
+                <Link href="/johncadungog/softwareengineer">
+                  View All
+                  <ArrowUpRight className="size-4" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="mt-8 space-y-6">
+              {timeline.map((item) => (
+                <article key={item.title} className="rounded-[24px] border border-white/10 bg-black/20 p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-white">{item.title}</p>
+                      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">{item.subtitle}</p>
+                    </div>
+                    <span className="text-xs uppercase tracking-[0.22em] text-[var(--color-text-muted)]">{item.period}</span>
+                  </div>
+                  <p className="mt-4 text-sm leading-7 text-[var(--color-text-secondary)]">{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </Card>
         </div>
       </div>
 
