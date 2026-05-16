@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SectionShell } from "@/components/ui/section-shell";
+import { withBasePath } from "@/lib/base-path";
 
 type SoftwareEngineerPageProps = {
   content: SiteContent;
@@ -154,7 +155,7 @@ export function SoftwareEngineerPage({ content }: SoftwareEngineerPageProps) {
                         className="object-contain"
                         fill
                         sizes="112px"
-                        src={engineeringExperience.logoSrc}
+                        src={withBasePath(engineeringExperience.logoSrc)}
                       />
                     </Link>
                   ) : null}
@@ -203,7 +204,7 @@ export function SoftwareEngineerPage({ content }: SoftwareEngineerPageProps) {
                         className="object-cover object-center"
                         fill
                         sizes="(min-width: 1024px) 42vw, 92vw"
-                        src={project.imageSrc}
+                        src={withBasePath(project.imageSrc)}
                       />
                     </div>
                   ) : null}

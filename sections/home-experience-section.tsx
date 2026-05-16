@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionShell } from "@/components/ui/section-shell";
+import { withBasePath } from "@/lib/base-path";
 
 type HomeExperienceSectionProps = {
   content: SiteContent;
@@ -68,7 +69,7 @@ export function HomeExperienceSection({ content }: HomeExperienceSectionProps) {
               <div className="relative h-[5.5rem] w-[5.5rem] overflow-hidden rounded-[26px] border border-white/10 bg-slate-950/80">
                 <Image
                   alt={content.profile.name}
-                  src={content.profile.heroImageSrc}
+                  src={withBasePath(content.profile.heroImageSrc)}
                   fill
                   sizes="88px"
                   className="object-cover"
@@ -198,11 +199,11 @@ export function HomeExperienceSection({ content }: HomeExperienceSectionProps) {
               {project.imageSrc ? (
                 <div className="relative mb-4 h-44 overflow-hidden rounded-[18px] border border-[var(--color-border)]">
                   <Image
-                    alt={project.imageAlt ?? project.title}
-                    className="object-cover"
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 94vw"
-                    src={project.imageSrc}
+                        alt={project.imageAlt ?? project.title}
+                        className="object-cover"
+                        fill
+                        sizes="(min-width: 1024px) 40vw, 94vw"
+                    src={withBasePath(project.imageSrc)}
                   />
                 </div>
               ) : null}

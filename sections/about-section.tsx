@@ -2,6 +2,7 @@ import { BrainCircuit, Layers3, PenTool } from "lucide-react";
 import Image from "next/image";
 
 import type { SiteContent } from "@/types/site";
+import { withBasePath } from "@/lib/base-path";
 import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -56,7 +57,7 @@ export function AboutSection({ about }: AboutSectionProps) {
                   <div className="relative h-[4.5rem] w-[4.5rem] overflow-hidden rounded-[12px] border border-white/8 bg-gradient-to-br from-black/60 to-black/30">
                     <Image
                       alt="John Cadungog"
-                      src="/images/profile/john-cadungog.png"
+                      src={withBasePath("/images/profile/john-cadungog.png")}
                       fill
                       sizes="72px"
                       className="object-cover"

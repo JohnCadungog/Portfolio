@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { SiteContent } from "@/types/site";
+import { withBasePath } from "@/lib/base-path";
 
 type HeroSectionProps = {
   profile: SiteContent["profile"];
@@ -30,7 +31,7 @@ export function HeroSection({ profile, hero }: HeroSectionProps) {
                     className="object-cover"
                     fill
                     sizes="160px"
-                    src={profile.heroImageSrc}
+                    src={withBasePath(profile.heroImageSrc)}
                   />
                 </div>
                 <div className="space-y-3">

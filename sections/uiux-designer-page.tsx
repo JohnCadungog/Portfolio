@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SectionShell } from "@/components/ui/section-shell";
+import { withBasePath } from "@/lib/base-path";
 
 type UiUxDesignerPageProps = {
   content: SiteContent;
@@ -130,13 +131,13 @@ export function UiUxDesignerPage({ content }: UiUxDesignerPageProps) {
                 <Card className="rounded-[30px] p-6" key={item.title} tone="strong">
                   {item.imageSrc ? (
                     <div className="relative mb-5 h-56 overflow-hidden rounded-[22px] border border-[var(--color-border)] bg-[var(--color-surface-soft)]">
-                      <Image
-                        alt={item.imageAlt ?? `${item.title} preview`}
-                        className="object-cover object-top"
-                        fill
-                        sizes="(min-width: 1024px) 42vw, 92vw"
-                        src={item.imageSrc}
-                      />
+                        <Image
+                          alt={item.imageAlt ?? `${item.title} preview`}
+                          className="object-cover object-top"
+                          fill
+                          sizes="(min-width: 1024px) 42vw, 92vw"
+                          src={withBasePath(item.imageSrc)}
+                        />
                     </div>
                   ) : null}
                   <Badge variant="accent">{item.label}</Badge>
