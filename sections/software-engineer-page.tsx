@@ -61,7 +61,7 @@ export function SoftwareEngineerPage({ content }: SoftwareEngineerPageProps) {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="secondary">
-                <a download href={content.profile.resumeHref}>
+                <a download href={withBasePath(content.profile.resumeHref)}>
                   <Download className="size-4" />
                   Download Resume
                 </a>

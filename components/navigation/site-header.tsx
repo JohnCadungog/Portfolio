@@ -7,6 +7,7 @@ import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 
 import type { NavItem } from "@/types/site";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/navigation/theme-toggle";
 
@@ -148,7 +149,7 @@ export function SiteHeader({
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
           <Button asChild size="sm" variant="secondary">
-            <a download href={resumeHref}>
+            <a download href={withBasePath(resumeHref)}>
               <Download className="size-4" />
               Download Resume
             </a>
@@ -209,7 +210,7 @@ export function SiteHeader({
           <div className="grid gap-2 pt-2 sm:grid-cols-2">
             <ThemeToggle />
             <Button asChild variant="secondary">
-              <a download href={resumeHref} onClick={() => setIsOpen(false)}>
+              <a download href={withBasePath(resumeHref)} onClick={() => setIsOpen(false)}>
                 <Download className="size-4" />
                 Resume
               </a>

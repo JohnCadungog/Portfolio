@@ -21,6 +21,7 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { withBasePath } from "@/lib/base-path";
 import type { SiteContent } from "@/types/site";
 
 type BentoHomeSectionProps = {
@@ -103,7 +104,7 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
               ))}
               <a
                 className="rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface-strong)] px-4 py-2 font-medium hover:border-[var(--color-accent)]"
-                href={content.profile.resumeHref}
+                href={withBasePath(content.profile.resumeHref)}
                 rel="noreferrer"
                 target="_blank"
               >
@@ -119,7 +120,7 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
             aria-hidden="true"
             className="absolute inset-0 z-0 bg-cover bg-center opacity-50"
             style={{
-              backgroundImage: "linear-gradient(rgba(10, 14, 24, 0.20), rgba(10, 14, 24, 0.20)), url('/images/background.png')",
+              backgroundImage: `linear-gradient(rgba(10, 14, 24, 0.20), rgba(10, 14, 24, 0.20)), url('${withBasePath("/images/background.png")}')`,
               backgroundBlendMode: "multiply",
             }}
           />
@@ -132,7 +133,7 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
                 fill
                 priority
                 sizes="192px"
-                src={content.profile.heroImageSrc}
+                src={withBasePath(content.profile.heroImageSrc)}
               />
             </div>
             <div className="flex-1 space-y-3 text-center md:text-left">
@@ -198,14 +199,14 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
               className="object-cover transition-opacity duration-300 group-hover:opacity-0"
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
-              src="/images/profile/first.png"
+              src={withBasePath("/images/profile/first.png")}
             />
             <Image
               alt={`${content.profile.name} hover profile image`}
               className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
-              src="/images/profile/end.png"
+              src={withBasePath("/images/profile/end.png")}
             />
           </div>
         </section>
@@ -353,7 +354,7 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
                         className="object-cover"
                         fill
                         sizes="280px"
-                        src={project.imageSrc}
+                        src={withBasePath(project.imageSrc)}
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center border-b border-[var(--color-border)] bg-[var(--color-bg)]/60 px-4 text-center">

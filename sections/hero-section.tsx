@@ -63,7 +63,7 @@ export function HeroSection({ profile, hero }: HeroSectionProps) {
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="primary">
-                  <a href={profile.resumeHref}>Schedule a Call</a>
+                  <a href={withBasePath(profile.resumeHref)}>Schedule a Call</a>
                 </Button>
               </div>
             </div>
