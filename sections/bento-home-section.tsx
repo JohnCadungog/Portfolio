@@ -42,6 +42,7 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
     return window.localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
   });
   const [expandedExperience, setExpandedExperience] = useState<Record<string, boolean>>({});
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const projectsScrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -50,6 +51,30 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
   }, [theme]);
 
   const featuredProjects = content.projects.items;
+  const allProjectCards = [
+    ...content.projects.items.map((project) => ({
+      title: project.title,
+      description: project.description,
+      role: project.role,
+      stack: project.stack,
+      highlights: project.highlights,
+      imageSrc: project.imageSrc,
+      imageAlt: project.imageAlt,
+      categoryLabel: project.categoryLabel,
+      href: project.href,
+    })),
+    ...content.designShowcase.items.map((project) => ({
+      title: project.title,
+      description: project.description,
+      role: project.label,
+      stack: project.chips,
+      highlights: [],
+      imageSrc: project.imageSrc,
+      imageAlt: project.imageAlt,
+      categoryLabel: "UI/UX",
+      href: project.href,
+    })),
+  ];
 
   function toggleExperience(key: string) {
     setExpandedExperience((current) => ({ ...current, [key]: !current[key] }));
@@ -193,20 +218,14 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
         </section>
 
         <section className="md:col-span-4">
-          <div className="group relative aspect-square w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
+          <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
             <Image
-              alt={`${content.profile.name} profile image`}
-              className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+              alt={`${content.profile.name} ${theme === "dark" ? "dark mode" : "light mode"} profile image`}
+              className="object-cover"
               fill
+              key={theme}
               sizes="(max-width: 768px) 100vw, 33vw"
-              src={withBasePath("/images/profile/first.png")}
-            />
-            <Image
-              alt={`${content.profile.name} hover profile image`}
-              className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              src={withBasePath("/images/profile/end.png")}
+              src={withBasePath(theme === "dark" ? "/images/profile/end.png" : "/images/profile/first.png")}
             />
           </div>
         </section>
@@ -316,79 +335,149 @@ export function BentoHomeSection({ content }: BentoHomeSectionProps) {
               <Rocket className="size-5 text-[var(--color-accent)]" />
               <h2 className="text-2xl font-semibold md:text-3xl">Featured Projects</h2>
             </div>
-            <Link
-              className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-soft)] px-3 py-1.5 text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              href="/johncadungog/softwareengineer#projects"
-            >
-              View all
-            </Link>
-          </div>
-          <div className="relative rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 md:p-5">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-14 rounded-l-xl bg-gradient-to-r from-[var(--color-bg-elevated)] to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-14 rounded-r-xl bg-gradient-to-l from-[var(--color-bg-elevated)] to-transparent"
-            />
             <button
-              aria-label="Previous projects"
-              className="absolute left-3 top-1/2 z-20 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)]/85 p-2 text-[var(--color-text-secondary)] shadow-sm backdrop-blur-sm hover:text-[var(--color-accent)]"
-              style={{ animation: "project-float 3.5s ease-in-out infinite" }}
+              className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-soft)] px-3 py-1.5 text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
               type="button"
-              onClick={goPrevProject}
+              onClick={() => setShowAllProjects((current) => !current)}
             >
-              <ChevronLeft className="size-4" />
+              {showAllProjects ? "Show carousel" : "View all"}
             </button>
-            <div
-              className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-12 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              ref={projectsScrollRef}
-            >
-              {featuredProjects.map((project) => (
-                <article className="w-[13.5rem] shrink-0 snap-start overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-soft)] md:w-[14.25rem]" key={project.title}>
-                  <div className="relative h-28 bg-[var(--color-surface-soft)]">
-                    {project.imageSrc ? (
-                      <Image
-                        alt={project.imageAlt ?? project.title}
-                        className="object-cover"
-                        fill
-                        sizes="280px"
-                        src={withBasePath(project.imageSrc)}
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center border-b border-[var(--color-border)] bg-[var(--color-bg)]/60 px-4 text-center">
-                        <span className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">No available image</span>
+          </div>
+          {showAllProjects ? (
+            <div className="grid gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 md:grid-cols-2 md:p-5">
+              {allProjectCards.map((project) => (
+                <article
+                  className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-soft)]"
+                  key={`${project.categoryLabel}-${project.title}`}
+                >
+                  <div className="grid gap-4 p-4 md:grid-cols-[11rem_1fr]">
+                    <div className="relative min-h-40 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)]/60">
+                      {project.imageSrc ? (
+                        <Image
+                          alt={project.imageAlt ?? project.title}
+                          className="object-cover"
+                          fill
+                          sizes="(max-width: 768px) 100vw, 180px"
+                          src={withBasePath(project.imageSrc)}
+                        />
+                      ) : (
+                        <div className="flex h-full min-h-40 items-center justify-center px-4 text-center">
+                          <span className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">No available image</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-accent)]">{project.categoryLabel}</p>
+                          <h3 className="mt-1 text-base font-semibold">{project.title}</h3>
+                        </div>
+                        {project.href && !project.href.startsWith("/#") ? (
+                          <a
+                            aria-label={`Open ${project.title}`}
+                            className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-1.5 text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                            href={project.href}
+                            rel="noreferrer"
+                            target="_blank"
+                          >
+                            <ExternalLink className="size-4" />
+                          </a>
+                        ) : null}
                       </div>
-                    )}
-                  </div>
-                  <div className="space-y-2 p-3">
-                    <h3 className="line-clamp-1 text-sm font-semibold">{project.title}</h3>
-                    <p className="line-clamp-2 text-xs leading-5 text-[var(--color-text-secondary)]">{project.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.stack.slice(0, 3).map((chip) => (
-                        <span
-                          className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2 py-1 font-mono text-[10px] text-[var(--color-text-secondary)]"
-                          key={chip}
-                        >
-                          {chip}
-                        </span>
-                      ))}
+                      <p className="text-xs font-medium text-[var(--color-text-muted)]">{project.role}</p>
+                      <p className="text-sm leading-6 text-[var(--color-text-secondary)]">{project.description}</p>
+                      {project.highlights.length > 0 ? (
+                        <ul className="space-y-1 text-xs leading-5 text-[var(--color-text-secondary)]">
+                          {project.highlights.slice(0, 2).map((highlight) => (
+                            <li className="list-disc pl-1.5 marker:text-[var(--color-accent)]" key={highlight}>
+                              {highlight}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {project.stack.slice(0, 5).map((chip) => (
+                          <span
+                            className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2 py-1 font-mono text-[10px] text-[var(--color-text-secondary)]"
+                            key={chip}
+                          >
+                            {chip}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </article>
               ))}
             </div>
-            <button
-              aria-label="Next projects"
-              className="absolute right-3 top-1/2 z-20 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)]/85 p-2 text-[var(--color-text-secondary)] shadow-sm backdrop-blur-sm hover:text-[var(--color-accent)]"
-              style={{ animation: "project-float 3.5s ease-in-out infinite" }}
-              type="button"
-              onClick={goNextProject}
-            >
-              <ChevronRight className="size-4" />
-            </button>
-          </div>
+          ) : (
+            <div className="relative rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 md:p-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-14 rounded-l-xl bg-gradient-to-r from-[var(--color-bg-elevated)] to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-14 rounded-r-xl bg-gradient-to-l from-[var(--color-bg-elevated)] to-transparent"
+              />
+              <button
+                aria-label="Previous projects"
+                className="absolute left-3 top-1/2 z-20 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)]/85 p-2 text-[var(--color-text-secondary)] shadow-sm backdrop-blur-sm hover:text-[var(--color-accent)]"
+                style={{ animation: "project-float 3.5s ease-in-out infinite" }}
+                type="button"
+                onClick={goPrevProject}
+              >
+                <ChevronLeft className="size-4" />
+              </button>
+              <div
+                className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-12 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                ref={projectsScrollRef}
+              >
+                {featuredProjects.map((project) => (
+                  <article className="w-[13.5rem] shrink-0 snap-start overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-soft)] md:w-[14.25rem]" key={project.title}>
+                    <div className="relative h-28 bg-[var(--color-surface-soft)]">
+                      {project.imageSrc ? (
+                        <Image
+                          alt={project.imageAlt ?? project.title}
+                          className="object-cover"
+                          fill
+                          sizes="280px"
+                          src={withBasePath(project.imageSrc)}
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center border-b border-[var(--color-border)] bg-[var(--color-bg)]/60 px-4 text-center">
+                          <span className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">No available image</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="space-y-2 p-3">
+                      <h3 className="line-clamp-1 text-sm font-semibold">{project.title}</h3>
+                      <p className="line-clamp-2 text-xs leading-5 text-[var(--color-text-secondary)]">{project.description}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.stack.slice(0, 3).map((chip) => (
+                          <span
+                            className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2 py-1 font-mono text-[10px] text-[var(--color-text-secondary)]"
+                            key={chip}
+                          >
+                            {chip}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <button
+                aria-label="Next projects"
+                className="absolute right-3 top-1/2 z-20 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)]/85 p-2 text-[var(--color-text-secondary)] shadow-sm backdrop-blur-sm hover:text-[var(--color-accent)]"
+                style={{ animation: "project-float 3.5s ease-in-out infinite" }}
+                type="button"
+                onClick={goNextProject}
+              >
+                <ChevronRight className="size-4" />
+              </button>
+            </div>
+          )}
         </section>
 
         <section className="md:col-span-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-6 md:p-8">
